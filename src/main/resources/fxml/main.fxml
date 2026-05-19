@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.ScrollPane?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.smartfilemanager.ui.controller.MainController"
+            stylesheets="@styles.css">
+
+    <top>
+        <fx:include fx:id="topBar" source="TopBar.fxml"/>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" 
+                    fitToHeight="true"
+                    hbarPolicy="AS_NEEDED"
+                    vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color: transparent; -fx-background: transparent;">
+            <fx:include fx:id="centerContent" source="CenterContent.fxml"/>
+        </ScrollPane>
+    </center>
+
+    <right>
+        <ScrollPane fitToWidth="true" 
+                    fitToHeight="true"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    prefViewportWidth="300"
+                    style="-fx-background-color: transparent; -fx-background: transparent;">
+            <fx:include fx:id="previewPanel" source="PreviewPanel.fxml"/>
+        </ScrollPane>
+    </right>
+
+    <bottom>
+        <fx:include fx:id="statusBar" source="StatusBar.fxml"/>
+    </bottom>
+
+</BorderPane>

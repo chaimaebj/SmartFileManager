@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+     fx:controller="com.smartfilemanager.ui.controller.TopBarController">
+    
+    <!-- ===== MENU BAR ===== -->
+    <MenuBar fx:id="menuBar">
+        <Menu text="File">
+            <MenuItem text="New File" accelerator="Ctrl+N" onAction="#handleCreateFile">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/new-file.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+            <MenuItem text="New Folder" accelerator="Ctrl+Shift+N" onAction="#handleCreateFolder">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/new-folder.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+            <SeparatorMenuItem/>
+            <MenuItem text="Open" onAction="#handleOpenAction" accelerator="Ctrl+O">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/open.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+            <SeparatorMenuItem/>
+            <MenuItem text="Properties" accelerator="Ctrl+P">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/properties.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+            <SeparatorMenuItem/>
+            <MenuItem text="Exit" accelerator="Alt+F4">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/exit.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+        </Menu>
+        
+        <Menu text="Edit">
+            <MenuItem text="Copy" accelerator="Ctrl+C" onAction="#handleCopy">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/copy.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+            <MenuItem text="Cut" accelerator="Ctrl+X" onAction="#handleCut">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/cut.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+            <MenuItem text="Paste" accelerator="Ctrl+V" onAction="#handlePaste">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/paste.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+            <SeparatorMenuItem/>
+            <MenuItem text="Delete" accelerator="Delete" onAction="#handleDelete">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/delete.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+            <MenuItem text="Rename" accelerator="F2" onAction="#handleRename">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/rename.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+            <SeparatorMenuItem/>
+            <MenuItem text="Select All" accelerator="Ctrl+A"/>
+        </Menu>
+        
+        <Menu text="View">
+            <RadioMenuItem text="List View" onAction="#setListView" fx:id="listViewMode"/>
+            <RadioMenuItem text="Grid View" onAction="#setGridView" fx:id="gridViewMode"/>
+            <SeparatorMenuItem/>
+            <CheckMenuItem text="Show Hidden Files" accelerator="Ctrl+H"/>
+            <CheckMenuItem text="Show Preview Panel" selected="true"/>
+            <SeparatorMenuItem/>
+           
+
+	    <!-- 🎨 THEME SUBMENU -->
+	    <Menu text="Theme">
+	        <RadioMenuItem fx:id="darkBlueTheme"
+	                       text="Dark Blue"
+	                       onAction="#setDarkBlueTheme"/>
+	
+	        <RadioMenuItem fx:id="lightTheme"
+	                       text="Light Mode"
+	                       onAction="#setLightTheme"/>
+	
+	        <RadioMenuItem fx:id="draculaTheme"
+	                       text="Dracula"
+	                       onAction="#setDraculaTheme"/>
+	    </Menu>
+	
+	    <SeparatorMenuItem/>
+            <MenuItem text="Refresh" onAction="#refresh" accelerator="F5">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/refresh.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+        </Menu>
+
+        <Menu text="Help">
+            <MenuItem text="Documentation" accelerator="F1">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/help.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+            <MenuItem text="Keyboard Shortcuts">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/keyboard.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+            <SeparatorMenuItem/>
+            <MenuItem text="About">
+                <graphic>
+                    <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                        <image><Image url="@/icons/about.png"/></image>
+                    </ImageView>
+                </graphic>
+            </MenuItem>
+        </Menu>
+    </MenuBar>
+
+    <!-- ===== TOOLBAR ===== -->
+    <ToolBar>
+        <!-- File Operations -->
+        <Button  text="New File" onAction="#handleCreateFile">
+            <graphic>
+                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                    <image><Image url="@/icons/new-file.png"/></image>
+                </ImageView>
+            </graphic>
+            <tooltip><Tooltip text="Create new file (Ctrl+N)"/></tooltip>
+        </Button>
+        
+        <Button text="New Folder" onAction="#handleCreateFolder">
+            <graphic>
+                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                    <image><Image url="@/icons/new-folder.png"/></image>
+                </ImageView>
+            </graphic>
+            <tooltip><Tooltip text="Create new folder (Ctrl+Shift+N)"/></tooltip>
+        </Button>
+        
+        <Button  text="Open Folder" onAction="#handleOpenAction">
+            <graphic>
+                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                    <image><Image url="@/icons/open.png"/></image>
+                </ImageView>
+            </graphic>
+            <tooltip><Tooltip text="Open file (Ctrl+O)"/></tooltip>
+        </Button>
+        
+        <Separator orientation="VERTICAL"/>
+        
+        <!-- Edit Operations -->
+        <Button onAction="#handleRename">
+            <graphic>
+                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                    <image><Image url="@/icons/rename.png"/></image>
+                </ImageView>
+            </graphic>
+            <tooltip><Tooltip text="Rename (F2)"/></tooltip>
+        </Button>
+
+        <Button onAction="#handleCopy">
+            <graphic>
+                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                    <image><Image url="@/icons/copy.png"/></image>
+                </ImageView>
+            </graphic>
+            <tooltip><Tooltip text="Copy (Ctrl+C)"/></tooltip>
+        </Button>
+        
+        <Button onAction="#handleCut">
+            <graphic>
+                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                    <image><Image url="@/icons/cut.png"/></image>
+                </ImageView>
+            </graphic>
+            <tooltip><Tooltip text="Cut (Ctrl+X)"/></tooltip>
+        </Button>
+
+        <Button onAction="#handlePaste">
+            <graphic>
+                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                    <image><Image url="@/icons/paste.png"/></image>
+                </ImageView>
+            </graphic>
+            <tooltip><Tooltip text="Paste (Ctrl+V)"/></tooltip>
+        </Button>
+
+        <Button onAction="#handleDelete">
+            <graphic>
+                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                    <image><Image url="@/icons/delete.png"/></image>
+                </ImageView>
+            </graphic>
+            <tooltip><Tooltip text="Delete (Del)"/></tooltip>
+        </Button>
+        
+        <Separator orientation="VERTICAL"/>
+
+        <Button text="Refresh" onAction="#refresh">
+            <graphic>
+                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                    <image><Image url="@/icons/refresh.png"/></image>
+                </ImageView>
+            </graphic>
+            <tooltip><Tooltip text="Refresh view (F5)"/></tooltip>
+        </Button>
+        
+        <Separator orientation="VERTICAL"/>
+        
+        <HBox spacing="4">
+            <Button fx:id="undoButton" text="Undo" onAction="#handleUndo" styleClass="undo-button">
+                <graphic>
+                    <Label text="↩" style="-fx-font-size: 16px;"/>
+                </graphic>
+                <tooltip><Tooltip text="Undo Last Action (Ctrl+Z)"/></tooltip>
+            </Button>
+            
+            <Button fx:id="undoHistoryButton" text="Show Undo History" styleClass="undo-button">
+                     <graphic>
+                    <Label text="▼" style="-fx-font-size: 16px;"/>
+                </graphic>
+                <tooltip><Tooltip text="Show Undo History"/></tooltip>
+            </Button>
+        </HBox>
+        
+        <Region HBox.hgrow="ALWAYS"/>
+        
+        <!-- View Mode Toggle -->
+        <ToggleButton fx:id="listViewButton">
+            <graphic>
+                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                    <image><Image url="@/icons/list-view.png"/></image>
+                </ImageView>
+            </graphic>
+            <tooltip><Tooltip text="List View"/></tooltip>
+        </ToggleButton>
+        
+        <ToggleButton fx:id="gridViewButton">
+            <graphic>
+                <ImageView fitWidth="18" fitHeight="18" preserveRatio="true">
+                    <image><Image url="@/icons/grid-view.png"/></image>
+                </ImageView>
+            </graphic>
+            <tooltip><Tooltip text="Grid View"/></tooltip>
+        </ToggleButton>
+    </ToolBar>
+    
+</VBox>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<HBox spacing="12" alignment="CENTER_LEFT" styleClass="bottom-status-bar" 
+     xmlns:fx="http://javafx.com/fxml"
+     fx:controller="com.smartfilemanager.ui.controller.StatusBarController">
+    <padding>
+        <Insets top="8" right="16" bottom="8" left="16"/>
+    </padding>
+    
+    <Label fx:id="bottomStatusLabel" text="Ready" styleClass="status-text"/>
+    <Region HBox.hgrow="ALWAYS"/>
+    <Label fx:id="progressLabel" text="" styleClass="progress-text"/>
+    <ProgressBar fx:id="progressBar" prefWidth="200" visible="false"/>
+</HBox>

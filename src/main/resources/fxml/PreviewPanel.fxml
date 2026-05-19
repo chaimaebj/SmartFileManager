@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.Insets?>
+
+<VBox prefWidth="300"
+      spacing="16"
+      styleClass="preview-pane"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.smartfilemanager.ui.controller.PreviewPanelController">
+    <padding>
+        <Insets top="16" right="16" bottom="16" left="16"/>
+    </padding>
+
+    <!-- Preview Header -->
+    <HBox alignment="CENTER_LEFT" spacing="10">
+        <Label text="Preview" styleClass="preview-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="✕" styleClass="close-button">
+            <tooltip><Tooltip text="Hide Preview Panel"/></tooltip>
+        </Button>
+    </HBox>
+
+    <Separator/>
+
+    <!-- Preview Content -->
+    <ScrollPane fitToWidth="true" 
+                VBox.vgrow="ALWAYS" 
+                styleClass="preview-scroll">
+        <VBox spacing="16" styleClass="preview-content">
+            <!-- File Thumbnail -->
+            <StackPane prefHeight="140" styleClass="preview-thumbnail">
+                <ImageView fx:id="previewThumbnail" 
+                           fitWidth="100" 
+                           fitHeight="100" 
+                           preserveRatio="true">
+                    <image><Image url="@/icons/file-placeholder.png"/></image>
+                </ImageView>
+            </StackPane>
+            
+            <!-- File Details -->
+            <VBox spacing="12" styleClass="preview-details">
+                <Label fx:id="previewFileName" 
+                       text="No file selected" 
+                       wrapText="true"
+                       styleClass="preview-filename"/>
+                
+                <Separator/>
+                
+                <GridPane hgap="12" vgap="10">
+                    <Label text="Type:" 
+                           GridPane.columnIndex="0" GridPane.rowIndex="0" 
+                           styleClass="detail-label"/>
+                    <Label fx:id="previewType" text="—" 
+                           GridPane.columnIndex="1" GridPane.rowIndex="0"
+                           styleClass="detail-value"
+                           wrapText="true"
+                           maxWidth="160"/>
+                    
+                    <Label text="Size:" 
+                           GridPane.columnIndex="0" GridPane.rowIndex="1"
+                           styleClass="detail-label"/>
+                    <Label fx:id="previewSize" text="—" 
+                           GridPane.columnIndex="1" GridPane.rowIndex="1"
+                           styleClass="detail-value"/>
+                    
+                    <Label text="Modified:" 
+                           GridPane.columnIndex="0" GridPane.rowIndex="2"
+                           styleClass="detail-label"/>
+                    <Label fx:id="previewModified" text="—" 
+                           GridPane.columnIndex="1" GridPane.rowIndex="2"
+                           styleClass="detail-value"
+                           wrapText="true"
+                           maxWidth="160"/>
+                    
+                    <Label text="Location:" 
+                           GridPane.columnIndex="0" GridPane.rowIndex="3"
+                           styleClass="detail-label"/>
+                    <Label fx:id="previewLocation" text="—" 
+                           wrapText="true"
+                           GridPane.columnIndex="1" GridPane.rowIndex="3"
+                           styleClass="detail-value"
+                           maxWidth="160"/>
+                </GridPane>
+                
+                <Separator/>
+                
+                <!-- Quick Actions -->
+                <VBox spacing="10">
+                    <Label text="Quick Actions" styleClass="section-label"/>
+                    
+                    <Button text="Open" 
+                            maxWidth="Infinity" 
+                            styleClass="preview-action-button" 
+                            onAction="#openSelectedItem">
+                        <graphic>
+                            <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                                <image><Image url="@/icons/open.png"/></image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                    
+                    <Button text="Show in Explorer" 
+                            maxWidth="Infinity"
+                            styleClass="preview-action-button" 
+                            onAction="#openLocation">
+                        <graphic>
+                            <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                                <image><Image url="@/icons/folder.png"/></image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                    
+                    <Button text="Properties" 
+                            maxWidth="Infinity"
+                            styleClass="preview-action-button" 
+                            onAction="#openSelectedItemProperties">
+                        <graphic>
+                            <ImageView fitWidth="14" fitHeight="14" preserveRatio="true">
+                                <image><Image url="@/icons/properties.png"/></image>
+                            </ImageView>
+                        </graphic>
+                    </Button>
+                </VBox>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

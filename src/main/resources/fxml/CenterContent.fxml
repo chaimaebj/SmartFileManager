@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+
+<VBox spacing="12" xmlns:fx="http://javafx.com/fxml"
+     fx:controller="com.smartfilemanager.ui.controller.CenterContentController">
+    <padding>
+        <Insets top="12" right="12" bottom="12" left="12"/>
+    </padding>
+
+    <!-- ===== NAVIGATION BAR ===== -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Button fx:id="backButton" text="◀" onAction="#goBack" styleClass="nav-button">
+            <tooltip><Tooltip text="Go back"/></tooltip>
+        </Button>
+        
+        <Button fx:id="forwardButton" text="▶" onAction="#goForward" styleClass="nav-button">
+            <tooltip><Tooltip text="Go forward"/></tooltip>
+        </Button>
+        
+        <Button text="⬆" onAction="#goUpDirectory" styleClass="nav-button">
+            <tooltip><Tooltip text="Go to parent folder"/></tooltip>
+        </Button>
+        
+        <Separator orientation="VERTICAL"/>
+        
+        <Label text="Path:" styleClass="path-label"/>
+        
+        <TextField fx:id="pathField"
+                   promptText="Enter path..."
+                   HBox.hgrow="ALWAYS"
+                   onAction="#handlePathEntered"
+                   styleClass="path-field">
+            <tooltip><Tooltip text="Enter a path to navigate"/></tooltip>
+        </TextField>
+        
+        <Button text="Go" onAction="#handlePathEntered" styleClass="go-button"/>
+    </HBox>
+
+    <!-- ===== SEARCH BAR ===== -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField"
+                   promptText="Search files and folders..."
+                   onKeyReleased="#updateView"
+                   HBox.hgrow="ALWAYS"
+                   prefWidth="300"
+                   styleClass="search-field">
+            <tooltip><Tooltip text="Search by name, extension, or content"/></tooltip>
+        </TextField>
+        
+        <Button text="📊" onAction="#toggleInsights" styleClass="secondary-button">
+            <tooltip><Tooltip text="Show directory insights"/></tooltip>
+        </Button>
+    </HBox>
+
+    <!-- ===== FILTERS BAR ===== -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="Sort:"/>
+        <ComboBox fx:id="sortTypeCombo"
+                  prefWidth="140"
+                  onAction="#updateView"/>
+        
+        <ToggleButton fx:id="sortOrderToggle"
+                      text="↑"
+                      onAction="#toggleSortOrder">
+            <tooltip><Tooltip text="Toggle sort order"/></tooltip>
+        </ToggleButton>
+
+        <Separator orientation="VERTICAL"/>
+
+        <Label text="Category:"/>
+        <ComboBox fx:id="categoryFilter"
+                  onAction="#updateView"
+                  promptText="All"
+                  prefWidth="120">
+            <tooltip><Tooltip text="Filter by category"/></tooltip>
+        </ComboBox>
+
+        <Label text="Type:"/>
+        <ComboBox fx:id="extensionFilter"
+                  onAction="#updateView"
+                  promptText="All"
+                  prefWidth="100">
+            <tooltip><Tooltip text="Filter by extension"/></tooltip>
+        </ComboBox>
+
+        <Label text="Size:"/>
+        <ComboBox fx:id="sizeFilter"
+                  onAction="#updateView"
+                  promptText="Any"
+                  prefWidth="100">
+            <tooltip><Tooltip text="Filter by size"/></tooltip>
+        </ComboBox>
+
+        <Separator orientation="VERTICAL"/>
+
+        <CheckBox fx:id="todayFilter" 
+                  text="Today"
+                  onAction="#updateView">
+            <tooltip><Tooltip text="Modified today"/></tooltip>
+        </CheckBox>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Clear" onAction="#clearFilters" styleClass="secondary-button">
+            <tooltip><Tooltip text="Reset all filters"/></tooltip>
+        </Button>
+    </HBox>
+
+    <!-- ===== INSIGHTS PANEL ===== -->
+    <TitledPane fx:id="insightsPane"
+                text="Directory Insights"
+                expanded="false"
+                collapsible="true"
+                managed="false"
+                visible="false"
+                prefHeight="600"
+                maxHeight="700"
+                VBox.vgrow="NEVER">
+        <ScrollPane fitToWidth="true"
+                    fitToHeight="false"
+                    hbarPolicy="NEVER"
+                    vbarPolicy="AS_NEEDED"
+                    prefHeight="450"
+                    style="-fx-background-color: transparent;">
+            <TabPane tabMinHeight="35">
+                <!-- OVERVIEW TAB -->
+                <Tab text="Overview" closable="false">
+                    <VBox spacing="20" style="-fx-background-color: white;">
+                        <padding>
+                            <Insets top="20" right="20" bottom="20" left="20"/>
+                        </padding>
+
+                        <!-- Stats -->
+                        <GridPane hgap="30" vgap="18" prefHeight="120">
+                            <Label text="Files:" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                                   style="-fx-text-fill: black; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+                            <Label fx:id="filesCountLabel" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                                   style="-fx-text-fill: black; -fx-font-size: 14px;" text="0"/>
+
+                            <Label text="Folders:" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                                   style="-fx-text-fill: black; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+                            <Label fx:id="foldersCountLabel" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                   style="-fx-text-fill: black; -fx-font-size: 14px;" text="0"/>
+
+                            <Label text="Total Size:" GridPane.columnIndex="0" GridPane.rowIndex="2"
+                                   style="-fx-text-fill: black; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+                            <Label fx:id="totalSizeInsightLabel" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                                   style="-fx-text-fill: black; -fx-font-size: 14px;" text="0 B"/>
+                        </GridPane>
+
+                        <!-- Titre du camembert → TOUJOURS NOIR -->
+                        <Label text="Storage Distribution"
+                               style="-fx-text-fill: black; -fx-font-weight: bold; -fx-font-size: 16px;"
+                               alignment="CENTER"
+                               minHeight="25"/>
+
+                        <!-- Camembert remonté -->
+                        <VBox spacing="10" alignment="TOP_CENTER">
+                            <PieChart fx:id="storagePieChart"
+                                      prefHeight="350"
+                                      minHeight="300"
+                                      legendSide="RIGHT"
+                                      labelsVisible="true"
+                                      startAngle="90"/>
+                        </VBox>
+                    </VBox>
+                </Tab>
+            </TabPane>
+        </ScrollPane>
+    </TitledPane>
+
+    <!-- ===== STATUS INFO ===== -->
+    <HBox spacing="16" alignment="CENTER_LEFT" styleClass="status-bar">
+        <Label fx:id="itemCountLabel" text="0 items"/>
+        <Separator orientation="VERTICAL"/>
+        <Label fx:id="selectedCountLabel" text="0 selected"/>
+        <Separator orientation="VERTICAL"/>
+        <Label fx:id="totalSizeLabel" text="Total: 0 bytes"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="statusLabel" text="Ready"/>
+    </HBox>
+
+    <!-- ===== FILE VIEW CONTAINER ===== -->
+    <StackPane VBox.vgrow="ALWAYS">
+        <!-- LIST VIEW -->
+        <ListView fx:id="fileListView"
+                  styleClass="file-list">
+            <placeholder>
+                <VBox alignment="CENTER" spacing="12">
+                    <ImageView fitWidth="64" fitHeight="64" preserveRatio="true" opacity="0.3">
+                        <image><Image url="@/icons/folder.png"/></image>
+                    </ImageView>
+                    <Label text="No files found" styleClass="empty-label"/>
+                    <Label text="Try adjusting your search or filters" styleClass="empty-hint"/>
+                </VBox>
+            </placeholder>
+        </ListView>
+        
+        <!-- GRID VIEW -->
+        <ScrollPane fx:id="gridScroll" 
+                    visible="false" 
+                    managed="false"
+                    fitToWidth="true"
+                    fitToHeight="true">
+            <TilePane fx:id="gridView"
+                      prefTileWidth="140"
+                      prefTileHeight="140"
+                      hgap="16"
+                      vgap="16">
+                <padding>
+                    <Insets top="16" right="16" bottom="16" left="16"/>
+                </padding>
+            </TilePane>
+        </ScrollPane>
+    </StackPane>
+</VBox>
