@@ -109,7 +109,3 @@ The interface supports multiple CSS themes:
 ## Contributing
 
 Contributions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request.
-
-## License
-
-No license has been specified for this repository yet.
